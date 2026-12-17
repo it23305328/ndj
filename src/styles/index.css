@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #641D2D;
+  --color-burgundy-dark: #4A1320;
+  --color-gold: #C6A15B;
+  --color-gold-light: #DFC690;
+  --color-ivory: #FAF6ED;
+  --color-champagne: #E9DDC8;
+  --color-ink: #292321;
+  --color-ink-muted: #5C524E;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Lora", Georgia, serif;
+  --font-sinhala: "Noto Serif Sinhala", serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Subtle paper grain texture overlay */
+.paper-texture {
+  background-image: radial-gradient(rgba(198, 161, 91, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(100, 29, 45, 0.03) 1px, transparent 0);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+/* Thin antique-gold hairline border */
+.gold-frame {
+  border: 1px solid rgba(198, 161, 91, 0.45);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
