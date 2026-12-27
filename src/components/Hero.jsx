@@ -14,9 +14,15 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[92vh] flex flex-col items-center justify-center px-4 pt-14 pb-12 overflow-hidden bg-[#FCF9F2] paper-texture"
+      className="relative min-h-[94vh] flex flex-col items-center justify-center px-4 pt-16 pb-14 overflow-hidden bg-[#FCF9F2] paper-texture"
     >
-      <div className="max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      {/* Subtle ambient luxury gold glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(180,140,67,0.12),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(227,207,163,0.18),transparent_55%)]"
+      />
+
+      <div className="relative z-10 max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         {/* Editorial Typography Column */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -46,13 +52,13 @@ export default function Hero() {
 
           <LotusDivider className="my-6 lg:justify-start" />
 
-          <div className="mt-2 w-full max-w-sm mx-auto lg:mx-0 text-center">
-            <p className="font-serif text-lg sm:text-xl tracking-[0.45em] text-[#7A5C22] font-medium pl-[0.45em]">
+          <div className="mt-4 w-full max-w-sm mx-auto lg:mx-0 text-center rounded-2xl border border-[#B48C43]/30 bg-[#F5EFE2]/55 backdrop-blur-sm px-6 py-5 shadow-[0_12px_36px_-10px_rgba(77,57,21,0.08)]">
+            <p className="font-serif text-base sm:text-lg tracking-[0.45em] text-[#7A5C22] font-medium pl-[0.45em]">
               2027
             </p>
 
             <div className="mt-3 grid grid-cols-3 items-center gap-3">
-              <div className="border-y border-[#B48C43]/65 py-2.5">
+              <div className="border-y border-[#B48C43]/45 py-2">
                 <p
                   className="text-sm sm:text-base text-[#2E261C]"
                   style={{ fontFamily: lang === "si" ? "var(--font-sinhala)" : "var(--font-serif)" }}
@@ -67,7 +73,7 @@ export default function Hero() {
                 </span>
               </div>
 
-              <div className="border-y border-[#B48C43]/65 py-2.5">
+              <div className="border-y border-[#B48C43]/45 py-2">
                 <p
                   className="text-sm sm:text-base text-[#2E261C]"
                   style={{ fontFamily: lang === "si" ? "var(--font-sinhala)" : "var(--font-serif)" }}
@@ -77,28 +83,29 @@ export default function Hero() {
               </div>
             </div>
 
-            <p className="mt-3 text-xs sm:text-sm tracking-[0.12em] text-[#7D6E58]">
+            <p className="mt-3.5 text-xs sm:text-sm tracking-[0.12em] text-[#7D6E58]">
               {lang === "si" ? "[සුබ මොහොත – පසුව දැනුම් දෙනු ලැබේ]" : "[Time – To Be Announced]"}
             </p>
           </div>
         </motion.div>
 
-        {/* Cinematic Portrait Column with Ornamental Gold Frame */}
+        {/* Cinematic Portrait Column with Modern Arched Gold Frame */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-6 order-1 lg:order-2 flex justify-center"
         >
-          <div className="relative w-full max-w-md aspect-[4/5] p-3.5 border border-[#B48C43]/65 bg-[#F5EFE2]/50 shadow-[0_24px_60px_rgba(48,41,35,0.1)]">
-            <CornerFlourish className="absolute -top-2 -left-2" />
+          <div className="relative w-full max-w-[400px] aspect-[4/5] p-3 rounded-t-[200px] rounded-b-2xl border border-[#B48C43]/55 bg-[#F5EFE2]/70 ring-1 ring-[#B48C43]/25 ring-offset-8 ring-offset-[#FCF9F2] shadow-[0_32px_80px_-14px_rgba(77,57,21,0.18)]">
+            <CornerFlourish className="absolute -bottom-2 -left-2 -rotate-90" />
             <CornerFlourish className="absolute -bottom-2 -right-2 rotate-180" />
-            <div className="w-full h-full overflow-hidden bg-[#F5EFE2]">
+            <div className="relative w-full h-full overflow-hidden rounded-t-[190px] rounded-b-xl bg-[#F5EFE2]">
               <img
                 src={heroImage.src}
                 alt={heroImage.alt}
                 className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
               />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2E261C]/15 via-transparent to-transparent" />
             </div>
           </div>
         </motion.div>

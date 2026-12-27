@@ -113,7 +113,7 @@ function WeddingContent() {
 
       {isOpened && (
         <>
-          <header className="hidden sm:block sticky top-0 z-30 bg-transparent">
+          <header className="hidden sm:block sticky top-0 z-30 bg-[#FCF9F2]/80 backdrop-blur-md border-b border-[#E3CFA3]/40">
             <nav
               aria-label="Wedding sections"
               className="max-w-6xl mx-auto px-4 py-4 pr-36 flex items-center justify-end gap-6"
