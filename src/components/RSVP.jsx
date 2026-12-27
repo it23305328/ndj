@@ -108,7 +108,7 @@ export default function RSVP() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7 }}
-          className="mt-8 rounded-t-[160px] rounded-b-2xl border border-[#E3CFA3]/90 bg-[#FCF9F2]/95 px-6 pt-14 pb-8 sm:px-10 sm:pt-16 sm:pb-10 space-y-6 shadow-[0_24px_60px_rgba(77,57,21,0.08)]"
+          className="mt-8 rounded-t-[160px] rounded-b-2xl border border-[#E3CFA3]/90 bg-[#FCF9F2]/95 px-7 pt-24 pb-8 sm:px-12 sm:pt-28 sm:pb-10 space-y-6 shadow-[0_24px_60px_rgba(77,57,21,0.08)]"
         >
           <div>
             <label
