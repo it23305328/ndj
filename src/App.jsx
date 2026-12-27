@@ -1,5 +1,5 @@
-import React, { useState, useRef } from "react";
-import { AnimatePresence, MotionConfig } from "framer-motion";
+import React, { useState, useRef, useEffect } from "react";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { Volume2, VolumeX, Globe, Home, Calendar, Heart, Image, MapPin, MailCheck } from "lucide-react";
 import { weddingData } from "./data/weddingData";
 import { translations } from "./data/translations";
@@ -15,6 +15,7 @@ import Location from "./components/Location";
 import RSVP from "./components/RSVP";
 import Footer from "./components/Footer";
 import FallingPetals from "./components/FallingPetals";
+import { LotusMandala } from "./components/Ornament";
 
 function LanguageSwitch() {
   const { lang, setLang } = useLanguage();
@@ -57,9 +58,32 @@ function LanguageSwitch() {
 function WeddingContent() {
   const [isOpened, setIsOpened] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [activeSection, setActiveSection] = useState("hero");
   const audioRef = useRef(null);
   const { lang } = useLanguage();
   const t = translations[lang];
+
+  useEffect(() => {
+    if (!isOpened) return;
+    const sectionIds = ["hero", "events", "story", "gallery", "location", "rsvp"];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-40% 0px -45% 0px", threshold: 0 }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, [isOpened]);
 
   const toggleMusic = () => {
     if (!audioRef.current) return;
@@ -86,6 +110,20 @@ function WeddingContent() {
     <div className="min-h-screen bg-[#FCF9F2] text-[#2E261C]">
       {/* Gentle falling flower petals */}
       <FallingPetals />
+
+      {/* Subtle slowly rotating mandala background watermark */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center overflow-hidden"
+      >
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{ duration: 120, repeat: Infinity, ease: "linear" }}
+          className="opacity-[0.045]"
+        >
+          <LotusMandala className="w-[520px] h-[520px] sm:w-[760px] sm:h-[760px]" />
+        </motion.div>
+      </div>
 
       {/* Top-right corner language switch */}
       <LanguageSwitch />
@@ -150,7 +188,11 @@ function WeddingContent() {
               href="#hero"
               aria-label="Home"
               title="Home"
-              className="p-2.5 rounded-full text-[#7A5C22] hover:bg-[#F5EFE2] transition-colors"
+              className={`p-2.5 rounded-full transition-all duration-300 ${
+                activeSection === "hero"
+                  ? "bg-gradient-to-br from-[#C89D54] to-[#8C6D2E] text-[#FCF9F2] shadow-md scale-105"
+                  : "text-[#7A5C22] hover:bg-[#F5EFE2]"
+              }`}
             >
               <Home className="w-4 h-4" />
             </a>
@@ -158,7 +200,11 @@ function WeddingContent() {
               href="#events"
               aria-label={t.nav.events}
               title={t.nav.events}
-              className="p-2.5 rounded-full text-[#7A5C22] hover:bg-[#F5EFE2] transition-colors"
+              className={`p-2.5 rounded-full transition-all duration-300 ${
+                activeSection === "events"
+                  ? "bg-gradient-to-br from-[#C89D54] to-[#8C6D2E] text-[#FCF9F2] shadow-md scale-105"
+                  : "text-[#7A5C22] hover:bg-[#F5EFE2]"
+              }`}
             >
               <Calendar className="w-4 h-4" />
             </a>
@@ -166,7 +212,11 @@ function WeddingContent() {
               href="#story"
               aria-label={t.nav.story}
               title={t.nav.story}
-              className="p-2.5 rounded-full text-[#7A5C22] hover:bg-[#F5EFE2] transition-colors"
+              className={`p-2.5 rounded-full transition-all duration-300 ${
+                activeSection === "story"
+                  ? "bg-gradient-to-br from-[#C89D54] to-[#8C6D2E] text-[#FCF9F2] shadow-md scale-105"
+                  : "text-[#7A5C22] hover:bg-[#F5EFE2]"
+              }`}
             >
               <Heart className="w-4 h-4" />
             </a>
@@ -174,7 +224,11 @@ function WeddingContent() {
               href="#gallery"
               aria-label={t.nav.gallery}
               title={t.nav.gallery}
-              className="p-2.5 rounded-full text-[#7A5C22] hover:bg-[#F5EFE2] transition-colors"
+              className={`p-2.5 rounded-full transition-all duration-300 ${
+                activeSection === "gallery"
+                  ? "bg-gradient-to-br from-[#C89D54] to-[#8C6D2E] text-[#FCF9F2] shadow-md scale-105"
+                  : "text-[#7A5C22] hover:bg-[#F5EFE2]"
+              }`}
             >
               <Image className="w-4 h-4" />
             </a>
@@ -182,7 +236,11 @@ function WeddingContent() {
               href="#location"
               aria-label={t.nav.location}
               title={t.nav.location}
-              className="p-2.5 rounded-full text-[#7A5C22] hover:bg-[#F5EFE2] transition-colors"
+              className={`p-2.5 rounded-full transition-all duration-300 ${
+                activeSection === "location"
+                  ? "bg-gradient-to-br from-[#C89D54] to-[#8C6D2E] text-[#FCF9F2] shadow-md scale-105"
+                  : "text-[#7A5C22] hover:bg-[#F5EFE2]"
+              }`}
             >
               <MapPin className="w-4 h-4" />
             </a>
@@ -190,13 +248,17 @@ function WeddingContent() {
               href="#rsvp"
               aria-label={t.nav.rsvp}
               title={t.nav.rsvp}
-              className="p-2.5 rounded-full text-[#7A5C22] hover:bg-[#F5EFE2] transition-colors"
+              className={`p-2.5 rounded-full transition-all duration-300 ${
+                activeSection === "rsvp"
+                  ? "bg-gradient-to-br from-[#C89D54] to-[#8C6D2E] text-[#FCF9F2] shadow-md scale-105"
+                  : "text-[#7A5C22] hover:bg-[#F5EFE2]"
+              }`}
             >
               <MailCheck className="w-4 h-4" />
             </a>
           </nav>
 
-          <main>
+          <main className="relative z-10">
             <Hero />
             <InvitationMessage />
             <Countdown />

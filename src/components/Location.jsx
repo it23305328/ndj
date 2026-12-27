@@ -29,35 +29,39 @@ export default function Location() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.7 }}
-          className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch border border-[#B48C43]/60 bg-[#FCF9F2] p-6 sm:p-10"
+          className="mt-10 space-y-6 max-w-3xl mx-auto"
         >
-          <div className="lg:col-span-5 flex flex-col justify-center space-y-4">
-            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#7A5C22]">
-              <MapPin className="w-4 h-4 text-[#B48C43]" />
-              <span>{t.sublabel}</span>
+          {/* Venue Details Card */}
+          <div className="rounded-2xl border border-[#E3CFA3]/90 bg-[#FCF9F2]/95 p-7 sm:p-10 text-center shadow-[0_18px_48px_rgba(77,57,21,0.07)] flex flex-col items-center">
+            <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#C89D54] to-[#8C6D2E] text-[#FCF9F2] flex items-center justify-center shadow-md mb-4">
+              <MapPin className="w-6 h-6" />
             </div>
 
-            <h3 className="font-serif text-2xl sm:text-3xl text-[#2E261C]">
+            <p className="text-[11px] uppercase tracking-[0.26em] text-[#7A5C22]">
+              {t.sublabel}
+            </p>
+
+            <h3 className="mt-2 font-serif text-2xl sm:text-3xl text-[#2E261C] font-semibold">
               {location.venueName}
             </h3>
 
-            <p className="text-sm sm:text-base text-[#7D6E58] leading-relaxed">
+            <p className="mt-2 text-sm sm:text-base text-[#7D6E58] leading-relaxed max-w-md">
               {location.address}
             </p>
 
             {location.parkingNote ? (
-              <p className="text-xs sm:text-sm italic text-[#7D6E58]/90">
+              <p className="mt-2 text-xs sm:text-sm italic text-[#7D6E58]/90">
                 {location.parkingNote}
               </p>
             ) : null}
 
-            <div className="pt-3">
+            <div className="mt-6">
               {location.googleMapsDirectionsUrl ? (
                 <a
                   href={location.googleMapsDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-[#7A5C22] bg-[#7A5C22] px-6 py-3 text-xs uppercase tracking-[0.2em] text-[#FCF9F2] hover:bg-[#4D3915] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#B48C43] to-[#8C6D2E] px-7 py-3 text-xs uppercase tracking-[0.2em] text-[#FCF9F2] shadow-md hover:opacity-95 transition-opacity"
                 >
                   <Navigation className="w-4 h-4" />
                   {t.directions}
@@ -66,7 +70,7 @@ export default function Location() {
                 <button
                   type="button"
                   disabled
-                  className="inline-flex items-center gap-2 border border-[#B48C43]/50 bg-[#F5EFE2]/60 px-6 py-3 text-xs uppercase tracking-[0.2em] text-[#7D6E58] cursor-not-allowed"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#B48C43]/50 bg-[#F5EFE2]/60 px-7 py-3 text-xs uppercase tracking-[0.2em] text-[#7D6E58] cursor-not-allowed"
                 >
                   <Navigation className="w-4 h-4" />
                   {t.directionsPending}
@@ -75,7 +79,8 @@ export default function Location() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 min-h-[280px] sm:min-h-[340px] border border-[#E3CFA3] bg-[#F5EFE2]/50 flex items-center justify-center overflow-hidden">
+          {/* Rounded Map Container */}
+          <div className="min-h-[300px] sm:min-h-[360px] rounded-2xl border border-[#E3CFA3]/90 bg-[#F5EFE2]/50 flex items-center justify-center overflow-hidden shadow-[0_18px_48px_rgba(77,57,21,0.07)]">
             {location.googleMapsEmbedUrl ? (
               <iframe
                 title="Wedding Venue Map"

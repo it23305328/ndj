@@ -19,6 +19,12 @@ export default function OpeningScreen({ onOpen }) {
       aria-modal="true"
       aria-label="Wedding Invitation Opening Screen"
     >
+      {/* Subtle ambient gold glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(180,140,67,0.14),transparent_65%)]"
+      />
+
       {/* Subtle watermarked Lotus Mandala in background */}
       <motion.div
         animate={{ rotate: 360 }}
@@ -33,10 +39,10 @@ export default function OpeningScreen({ onOpen }) {
         initial={{ opacity: 0, scale: 0.96, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-        className="relative flex flex-col justify-center w-full h-full sm:h-auto sm:max-w-lg sm:border border-[#B48C43]/65 bg-[#FCF9F2]/95 p-6 sm:p-12 text-center sm:shadow-[0_24px_70px_rgba(48,41,35,0.09)]"
+        className="relative flex flex-col justify-center w-full h-full sm:h-auto sm:max-w-lg sm:rounded-2xl sm:border border-[#B48C43]/55 bg-[#FCF9F2]/95 p-6 sm:p-12 text-center sm:ring-1 sm:ring-[#B48C43]/25 sm:ring-offset-8 sm:ring-offset-[#FCF9F2] sm:shadow-[0_32px_80px_-14px_rgba(77,57,21,0.18)]"
       >
         {/* Inner hairline frame */}
-        <div className="pointer-events-none absolute inset-2.5 border border-[#E3CFA3]/80" />
+        <div className="pointer-events-none absolute inset-3 sm:rounded-xl border border-[#E3CFA3]/80" />
 
         {/* Four corner flourishes */}
         <CornerFlourish className="absolute top-3 left-3" />
@@ -45,7 +51,9 @@ export default function OpeningScreen({ onOpen }) {
         <CornerFlourish className="absolute bottom-3 right-3 rotate-180" />
 
         <div className="relative z-10 flex flex-col items-center">
-          <LotusMandala className="w-16 h-16 mb-3" />
+          <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#C89D54]/15 to-[#8C6D2E]/10 border border-[#B48C43]/40 flex items-center justify-center mb-4 shadow-sm">
+            <LotusMandala className="w-11 h-11" />
+          </div>
 
           <p className="text-[11px] sm:text-xs uppercase tracking-[0.3em] text-[#7A5C22] font-medium">
             {t.subtitle}
@@ -78,9 +86,18 @@ export default function OpeningScreen({ onOpen }) {
           <motion.button
             type="button"
             onClick={onOpen}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="mt-7 inline-flex items-center justify-center border border-[#7A5C22] bg-[#7A5C22] px-8 py-3.5 text-xs sm:text-sm uppercase tracking-[0.24em] text-[#FCF9F2] transition-colors duration-300 hover:bg-[#4D3915] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B48C43] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FCF9F2] cursor-pointer"
+            animate={{
+              scale: [1, 1.03, 1],
+              boxShadow: [
+                "0 10px 28px rgba(122,92,34,0.28)",
+                "0 14px 36px rgba(180,140,67,0.48)",
+                "0 10px 28px rgba(122,92,34,0.28)",
+              ],
+            }}
+            transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.97 }}
+            className="mt-8 inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#B48C43] to-[#8C6D2E] px-9 py-3.5 text-xs sm:text-sm uppercase tracking-[0.24em] text-[#FCF9F2] transition-opacity duration-300 hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B48C43] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FCF9F2] cursor-pointer"
           >
             {t.button}
           </motion.button>

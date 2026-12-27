@@ -32,73 +32,68 @@ export default function WeddingEvents() {
           <LotusDivider className="my-6" />
         </div>
 
-        {/* Editorial timeline / divided rows */}
-        <div className="mt-10 divide-y divide-[#B48C43]/45 border-y border-[#B48C43]/45">
+        {/* Arched-top luxury event cards */}
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {weddingData.events.map((event, index) => {
             const Icon = iconMap[event.icon] || Sparkles;
             const localized = t.items[event.id] || {};
             return (
               <motion.article
                 key={event.id}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.6, delay: index * 0.08 }}
-                className="py-10 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start"
+                className="rounded-t-[160px] rounded-b-2xl border border-[#E3CFA3]/90 bg-[#FCF9F2]/95 px-7 pt-12 pb-8 sm:px-10 sm:pt-14 sm:pb-10 text-center shadow-[0_20px_50px_rgba(77,57,21,0.07)] flex flex-col items-center"
               >
-                <div className="md:col-span-5 flex items-start gap-4">
-                  <div className="p-3 border border-[#B48C43]/60 bg-[#FCF9F2] text-[#7A5C22] shrink-0">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-serif text-2xl sm:text-3xl text-[#2E261C]">
-                      {localized.name || event.name}
-                    </h3>
-                    <p
-                      className="mt-1 text-sm text-[#7A5C22]"
-                      style={{ fontFamily: "var(--font-sinhala)" }}
-                    >
-                      {event.sinhalaName}
-                    </p>
-                  </div>
+                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#C89D54] to-[#8C6D2E] text-[#FCF9F2] flex items-center justify-center shadow-[0_8px_20px_rgba(122,92,34,0.28)] mb-5">
+                  <Icon className="w-7 h-7" />
                 </div>
 
-                <div className="md:col-span-7 space-y-3 text-sm sm:text-base text-[#7D6E58]">
-                  <p className="leading-relaxed text-[#2E261C]/90">
-                    {localized.description || event.description}
+                <h3 className="font-serif text-2xl sm:text-3xl text-[#7A5C22] font-semibold">
+                  {localized.name || event.name}
+                </h3>
+                <p
+                  className="mt-1 text-sm text-[#7A5C22]/85"
+                  style={{ fontFamily: "var(--font-sinhala)" }}
+                >
+                  {event.sinhalaName}
+                </p>
+
+                <div className="mt-4 text-sm sm:text-base text-[#2E261C] font-medium">
+                  <p>{event.venue}</p>
+                  <p className="text-xs sm:text-sm text-[#7D6E58] font-normal mt-0.5">{event.address}</p>
+                </div>
+
+                <div className="my-5 h-[1px] w-12 bg-[#B48C43]/50" />
+
+                <div className="space-y-1.5 text-sm text-[#7D6E58]">
+                  <p className="flex items-center justify-center gap-2">
+                    <Calendar className="w-4 h-4 text-[#B48C43]" />
+                    <span>{localized.date || event.date}</span>
                   </p>
-
-                  <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                    <div className="flex items-center gap-2.5">
-                      <Calendar className="w-4 h-4 text-[#B48C43] shrink-0" />
-                      <span>{localized.date || event.date}</span>
-                    </div>
-                    <div className="flex items-center gap-2.5">
-                      <Clock className="w-4 h-4 text-[#B48C43] shrink-0" />
-                      <span>{event.time}</span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-2.5 text-sm">
-                    <MapPin className="w-4 h-4 text-[#B48C43] shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-medium text-[#2E261C]">{event.venue}</p>
-                      <p>{event.address}</p>
-                    </div>
-                  </div>
-
-                  {event.mapUrl ? (
-                    <a
-                      href={event.mapUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 pt-1 text-xs uppercase tracking-[0.2em] text-[#7A5C22] hover:text-[#4D3915] underline underline-offset-4"
-                    >
-                      View on Google Maps
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  ) : null}
+                  <p className="flex items-center justify-center gap-2">
+                    <Clock className="w-4 h-4 text-[#B48C43]" />
+                    <span>{event.time}</span>
+                  </p>
                 </div>
+
+                <p className="mt-4 text-sm text-[#7D6E58] leading-relaxed">
+                  {localized.description || event.description}
+                </p>
+
+                {event.mapUrl ? (
+                  <a
+                    href={event.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#7A5C22] hover:text-[#4D3915] transition-colors"
+                  >
+                    <MapPin className="w-3.5 h-3.5" />
+                    <span>{t.viewMap || "View Map"}</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                ) : null}
               </motion.article>
             );
           })}
