@@ -163,9 +163,8 @@ export const weddingData = {
     brideFamilyPhone: "[Bride Family Contact – To Be Added]",
   },
 
-  // Optional background music URL (e.g. "/audio/traditional-flute.mp3").
-  // Leave empty if no audio file is provided.
-  musicUrl: "",
+  // Place your background music MP3 file at public/audio/wedding-music.mp3
+  musicUrl: "/audio/wedding-music.mp3",
 
   footer: {
     thankYouMessage:

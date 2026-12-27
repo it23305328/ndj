@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, AlertCircle, Send } from "lucide-react";
 import { submitRSVP, isSupabaseConfigured } from "../services/supabase";
+import { translations } from "../data/translations";
+import { useLanguage } from "../context/LanguageContext";
 import { LotusDivider } from "./Ornament";
 
 const initialForm = {
@@ -13,6 +15,8 @@ const initialForm = {
 };
 
 export default function RSVP() {
+  const { lang } = useLanguage();
+  const t = translations[lang].rsvp;
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ type: "idle", message: "", demoMode: false });
@@ -21,17 +25,17 @@ export default function RSVP() {
   const validate = () => {
     const nextErrors = {};
     if (!form.guestName.trim()) {
-      nextErrors.guestName = "Please enter your full name.";
+      nextErrors.guestName = t.errName;
     }
     if (!form.contactNumber.trim()) {
-      nextErrors.contactNumber = "Please enter a contact number.";
+      nextErrors.contactNumber = t.errPhoneRequired;
     } else if (!/^[+\d\s()-]{7,20}$/.test(form.contactNumber.trim())) {
-      nextErrors.contactNumber = "Please enter a valid phone number.";
+      nextErrors.contactNumber = t.errPhoneInvalid;
     }
     if (form.attendance === "attending") {
       const count = Number(form.guestCount);
       if (!Number.isInteger(count) || count < 1 || count > 15) {
-        nextErrors.guestCount = "Please enter between 1 and 15 guests.";
+        nextErrors.guestCount = t.errGuests;
       }
     }
     setErrors(nextErrors);
@@ -75,26 +79,25 @@ export default function RSVP() {
   return (
     <section
       id="rsvp"
-      className="py-20 sm:py-28 px-4 bg-[#E9DDC8]/35 border-t border-[#C6A15B]/30"
+      className="py-20 sm:py-28 px-4 bg-[#F5EFE2]/65 border-t border-[#E3CFA3]"
     >
       <div className="max-w-2xl mx-auto">
         <div className="text-center">
-          <p className="text-xs uppercase tracking-[0.28em] text-[#641D2D]">
-            Kindly Respond
+          <p className="text-xs uppercase tracking-[0.28em] text-[#7A5C22]">
+            {t.eyebrow}
           </p>
-          <h2 className="mt-2 font-serif text-3xl sm:text-4xl md:text-5xl text-[#292321]">
-            RSVP
+          <h2 className="mt-2 font-serif text-3xl sm:text-4xl md:text-5xl text-[#2E261C]">
+            {t.heading}
           </h2>
           <LotusDivider className="my-6" />
-          <p className="text-sm sm:text-base text-[#5C524E]">
-            Please confirm your attendance so we may prepare to welcome you warmly.
+          <p className="text-sm sm:text-base text-[#7D6E58]">
+            {t.subtitle}
           </p>
         </div>
 
         {!isSupabaseConfigured && (
-          <div className="mt-6 border border-[#C6A15B]/60 bg-[#FAF6ED] px-4 py-3 text-xs text-[#5C524E] text-center">
-            Demo Mode: Supabase environment variables are not set. Submissions are
-            validated locally without remote persistence.
+          <div className="mt-6 border border-[#E3CFA3] bg-[#FCF9F2] px-4 py-3 text-xs text-[#7D6E58] text-center">
+            {t.demoNote}
           </div>
         )}
 
@@ -105,14 +108,14 @@ export default function RSVP() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7 }}
-          className="mt-8 border border-[#C6A15B]/55 bg-[#FAF6ED] p-6 sm:p-10 space-y-6 shadow-[0_16px_40px_rgba(41,35,33,0.05)]"
+          className="mt-8 border border-[#B48C43]/60 bg-[#FCF9F2] p-6 sm:p-10 space-y-6 shadow-[0_16px_40px_rgba(48,41,35,0.05)]"
         >
           <div>
             <label
               htmlFor="guestName"
-              className="block text-xs uppercase tracking-[0.2em] text-[#292321] mb-2"
+              className="block text-xs uppercase tracking-[0.2em] text-[#2E261C] mb-2"
             >
-              Guest Name *
+              {t.nameLabel}
             </label>
             <input
               id="guestName"
@@ -120,20 +123,20 @@ export default function RSVP() {
               type="text"
               value={form.guestName}
               onChange={handleChange}
-              placeholder="Your full name"
-              className="w-full border border-[#C6A15B]/50 bg-transparent px-4 py-3 text-sm text-[#292321] focus:border-[#641D2D] focus:outline-none"
+              placeholder={t.namePlaceholder}
+              className="w-full border-b border-[#B48C43]/55 bg-transparent px-1 py-2.5 text-sm text-[#2E261C] focus:border-[#7A5C22] focus:outline-none transition-colors"
             />
             {errors.guestName && (
-              <p className="mt-1.5 text-xs text-[#641D2D]">{errors.guestName}</p>
+              <p className="mt-1.5 text-xs text-[#7A5C22]">{errors.guestName}</p>
             )}
           </div>
 
           <div>
             <label
               htmlFor="contactNumber"
-              className="block text-xs uppercase tracking-[0.2em] text-[#292321] mb-2"
+              className="block text-xs uppercase tracking-[0.2em] text-[#2E261C] mb-2"
             >
-              Contact Number *
+              {t.phoneLabel}
             </label>
             <input
               id="contactNumber"
@@ -141,11 +144,11 @@ export default function RSVP() {
               type="tel"
               value={form.contactNumber}
               onChange={handleChange}
-              placeholder="+94 7X XXX XXXX"
-              className="w-full border border-[#C6A15B]/50 bg-transparent px-4 py-3 text-sm text-[#292321] focus:border-[#641D2D] focus:outline-none"
+              placeholder={t.phonePlaceholder}
+              className="w-full border-b border-[#B48C43]/55 bg-transparent px-1 py-2.5 text-sm text-[#2E261C] focus:border-[#7A5C22] focus:outline-none transition-colors"
             />
             {errors.contactNumber && (
-              <p className="mt-1.5 text-xs text-[#641D2D]">{errors.contactNumber}</p>
+              <p className="mt-1.5 text-xs text-[#7A5C22]">{errors.contactNumber}</p>
             )}
           </div>
 
@@ -153,28 +156,28 @@ export default function RSVP() {
             <div>
               <label
                 htmlFor="attendance"
-                className="block text-xs uppercase tracking-[0.2em] text-[#292321] mb-2"
+                className="block text-xs uppercase tracking-[0.2em] text-[#2E261C] mb-2"
               >
-                Attendance Confirmation *
+                {t.attendanceLabel}
               </label>
               <select
                 id="attendance"
                 name="attendance"
                 value={form.attendance}
                 onChange={handleChange}
-                className="w-full border border-[#C6A15B]/50 bg-[#FAF6ED] px-4 py-3 text-sm text-[#292321] focus:border-[#641D2D] focus:outline-none"
+                className="w-full border-b border-[#B48C43]/55 bg-[#FCF9F2] px-1 py-2.5 text-sm text-[#2E261C] focus:border-[#7A5C22] focus:outline-none transition-colors"
               >
-                <option value="attending">Joyfully Attending</option>
-                <option value="unable">Unable to Attend</option>
+                <option value="attending">{t.attending}</option>
+                <option value="unable">{t.unable}</option>
               </select>
             </div>
 
             <div>
               <label
                 htmlFor="guestCount"
-                className="block text-xs uppercase tracking-[0.2em] text-[#292321] mb-2"
+                className="block text-xs uppercase tracking-[0.2em] text-[#2E261C] mb-2"
               >
-                Number of Guests
+                {t.guestsLabel}
               </label>
               <input
                 id="guestCount"
@@ -185,10 +188,10 @@ export default function RSVP() {
                 disabled={form.attendance !== "attending"}
                 value={form.attendance === "attending" ? form.guestCount : 0}
                 onChange={handleChange}
-                className="w-full border border-[#C6A15B]/50 bg-transparent px-4 py-3 text-sm text-[#292321] disabled:opacity-50 focus:border-[#641D2D] focus:outline-none"
+                className="w-full border-b border-[#B48C43]/55 bg-transparent px-1 py-2.5 text-sm text-[#2E261C] disabled:opacity-50 focus:border-[#7A5C22] focus:outline-none transition-colors"
               />
               {errors.guestCount && (
-                <p className="mt-1.5 text-xs text-[#641D2D]">{errors.guestCount}</p>
+                <p className="mt-1.5 text-xs text-[#7A5C22]">{errors.guestCount}</p>
               )}
             </div>
           </div>
@@ -196,9 +199,9 @@ export default function RSVP() {
           <div>
             <label
               htmlFor="message"
-              className="block text-xs uppercase tracking-[0.2em] text-[#292321] mb-2"
+              className="block text-xs uppercase tracking-[0.2em] text-[#2E261C] mb-2"
             >
-              Optional Message / Blessings
+              {t.messageLabel}
             </label>
             <textarea
               id="message"
@@ -206,17 +209,17 @@ export default function RSVP() {
               rows={3}
               value={form.message}
               onChange={handleChange}
-              placeholder="Share your wishes for Nalaka & Dasuni..."
-              className="w-full border border-[#C6A15B]/50 bg-transparent px-4 py-3 text-sm text-[#292321] focus:border-[#641D2D] focus:outline-none"
+              placeholder={t.messagePlaceholder}
+              className="w-full border-b border-[#B48C43]/55 bg-transparent px-1 py-2.5 text-sm text-[#2E261C] focus:border-[#7A5C22] focus:outline-none transition-colors"
             />
           </div>
 
           {status.type === "success" && (
             <div
               role="status"
-              className="flex items-start gap-3 border border-[#C6A15B] bg-[#E9DDC8]/40 p-4 text-sm text-[#292321]"
+              className="flex items-start gap-3 border border-[#B48C43] bg-[#F5EFE2]/60 p-4 text-sm text-[#2E261C]"
             >
-              <CheckCircle2 className="w-5 h-5 text-[#641D2D] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-5 h-5 text-[#7A5C22] shrink-0 mt-0.5" />
               <p>{status.message}</p>
             </div>
           )}
@@ -224,7 +227,7 @@ export default function RSVP() {
           {status.type === "error" && (
             <div
               role="alert"
-              className="flex items-start gap-3 border border-[#641D2D] bg-[#641D2D]/10 p-4 text-sm text-[#641D2D]"
+              className="flex items-start gap-3 border border-[#7A5C22] bg-[#7A5C22]/10 p-4 text-sm text-[#7A5C22]"
             >
               <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
               <p>{status.message}</p>
@@ -234,10 +237,10 @@ export default function RSVP() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full inline-flex items-center justify-center gap-2 border border-[#641D2D] bg-[#641D2D] px-6 py-3.5 text-xs uppercase tracking-[0.24em] text-[#FAF6ED] hover:bg-[#4A1320] disabled:opacity-60 transition-colors cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 border border-[#7A5C22] bg-[#7A5C22] px-6 py-3.5 text-xs uppercase tracking-[0.24em] text-[#FCF9F2] hover:bg-[#4D3915] disabled:opacity-60 transition-colors cursor-pointer"
           >
             <Send className="w-4 h-4" />
-            {submitting ? "Sending..." : "Confirm Attendance"}
+            {submitting ? t.submitting : t.submit}
           </button>
         </motion.form>
       </div>

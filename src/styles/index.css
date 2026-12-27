@@ -1,23 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-burgundy: #641D2D;
-  --color-burgundy-dark: #4A1320;
-  --color-gold: #C6A15B;
-  --color-gold-light: #DFC690;
-  --color-ivory: #FAF6ED;
-  --color-champagne: #E9DDC8;
-  --color-ink: #292321;
-  --color-ink-muted: #5C524E;
+  --color-ivory: #FCF9F2;
+  --color-ivory-warm: #F5EFE2;
+  --color-gold: #B48C43;
+  --color-gold-light: #E3CFA3;
+  --color-gold-deep: #7A5C22;
+  --color-gold-dark: #4D3915;
+  --color-ink: #2E261C;
+  --color-ink-soft: #7D6E58;
 
   --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-body: "Lora", Georgia, serif;
-  --font-sinhala: "Noto Serif Sinhala", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sinhala: "Noto Serif Sinhala", "Iskoola Pota", serif;
+  --font-script: "Great Vibes", cursive;
 }
 
 @layer base {
   html {
-    font-family: var(--font-body);
+    font-family: var(--font-sans);
     background-color: var(--color-ivory);
     color: var(--color-ink);
     overflow-x: hidden;
@@ -28,17 +29,13 @@
   }
 }
 
-/* Subtle paper grain texture overlay */
+/* Subtle ivory stationery paper texture */
 .paper-texture {
-  background-image: radial-gradient(rgba(198, 161, 91, 0.08) 1px, transparent 0),
-    radial-gradient(rgba(100, 29, 45, 0.03) 1px, transparent 0);
-  background-size: 32px 32px;
-  background-position: 0 0, 16px 16px;
-}
-
-/* Thin antique-gold hairline border */
-.gold-frame {
-  border: 1px solid rgba(198, 161, 91, 0.45);
+  background-image:
+    radial-gradient(rgba(180, 140, 67, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(122, 92, 34, 0.03) 1px, transparent 0);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
 }
 
 /* Respect reduced motion preferences */

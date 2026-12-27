@@ -1,7 +1,9 @@
 import React, { useState, useRef } from "react";
 import { AnimatePresence, MotionConfig } from "framer-motion";
-import { Volume2, VolumeX } from "lucide-react";
+import { Volume2, VolumeX, Globe, Home, Calendar, Heart, Image, MapPin, MailCheck } from "lucide-react";
 import { weddingData } from "./data/weddingData";
+import { translations } from "./data/translations";
+import { LanguageProvider, useLanguage } from "./context/LanguageContext";
 import OpeningScreen from "./components/OpeningScreen";
 import Hero from "./components/Hero";
 import InvitationMessage from "./components/InvitationMessage";
@@ -12,11 +14,52 @@ import Gallery from "./components/Gallery";
 import Location from "./components/Location";
 import RSVP from "./components/RSVP";
 import Footer from "./components/Footer";
+import FallingPetals from "./components/FallingPetals";
 
-export default function App() {
+function LanguageSwitch() {
+  const { lang, setLang } = useLanguage();
+
+  return (
+    <div
+      role="group"
+      aria-label="Language switcher"
+      className="fixed top-3.5 right-4 z-[60] inline-flex items-center rounded-full border border-[#E3CFA3] bg-[#FCF9F2]/95 backdrop-blur-sm p-1.5 shadow-sm"
+    >
+      <button
+        type="button"
+        onClick={() => setLang("si")}
+        aria-pressed={lang === "si"}
+        className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors cursor-pointer ${
+          lang === "si"
+            ? "bg-[#B48C43] text-[#FCF9F2]"
+            : "text-[#7A5C22] hover:bg-[#F5EFE2]"
+        }`}
+        style={{ fontFamily: "var(--font-sinhala)" }}
+      >
+        සිං
+      </button>
+      <button
+        type="button"
+        onClick={() => setLang("en")}
+        aria-pressed={lang === "en"}
+        className={`px-4 py-1.5 rounded-full text-sm font-semibold tracking-wider transition-colors cursor-pointer ${
+          lang === "en"
+            ? "bg-[#B48C43] text-[#FCF9F2]"
+            : "text-[#7A5C22] hover:bg-[#F5EFE2]"
+        }`}
+      >
+        EN
+      </button>
+    </div>
+  );
+}
+
+function WeddingContent() {
   const [isOpened, setIsOpened] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
+  const { lang } = useLanguage();
+  const t = translations[lang];
 
   const toggleMusic = () => {
     if (!audioRef.current) return;
@@ -29,87 +72,154 @@ export default function App() {
     }
   };
 
+  const handleOpenInvitation = () => {
+    setIsOpened(true);
+    if (audioRef.current && weddingData.musicUrl) {
+      audioRef.current
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {});
+    }
+  };
+
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#FAF6ED] text-[#292321]">
-        <AnimatePresence>
-          {!isOpened && <OpeningScreen onOpen={() => setIsOpened(true)} />}
-        </AnimatePresence>
+    <div className="min-h-screen bg-[#FCF9F2] text-[#2E261C]">
+      {/* Gentle falling flower petals */}
+      <FallingPetals />
 
-        {weddingData.musicUrl ? (
-          <>
-            <audio ref={audioRef} src={weddingData.musicUrl} loop preload="none" />
-            {isOpened && (
-              <button
-                type="button"
-                onClick={toggleMusic}
-                aria-label={isPlaying ? "Pause background music" : "Play background music"}
-                className="fixed bottom-5 right-5 z-40 p-3 rounded-full border border-[#C6A15B] bg-[#FAF6ED]/95 text-[#641D2D] shadow-md hover:bg-[#E9DDC8] transition-colors cursor-pointer"
-              >
-                {isPlaying ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}
-              </button>
-            )}
-          </>
-        ) : null}
+      {/* Top-right corner language switch */}
+      <LanguageSwitch />
 
-        {isOpened && (
-          <>
-            <header className="sticky top-0 z-30 border-b border-[#C6A15B]/30 bg-[#FAF6ED]/90 backdrop-blur-sm">
-              <nav
-                aria-label="Wedding sections"
-                className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4"
-              >
-                <a
-                  href="#hero"
-                  className="text-base sm:text-lg font-semibold text-[#641D2D]"
-                  style={{ fontFamily: "var(--font-sinhala)" }}
-                >
-                  {weddingData.couple.groomSinhala} &amp; {weddingData.couple.brideSinhala}
+      <AnimatePresence>
+        {!isOpened && <OpeningScreen onOpen={handleOpenInvitation} />}
+      </AnimatePresence>
+
+      {weddingData.musicUrl ? (
+        <>
+          <audio ref={audioRef} src={weddingData.musicUrl} loop preload="auto" />
+          {isOpened && (
+            <button
+              type="button"
+              onClick={toggleMusic}
+              aria-label={isPlaying ? "Mute background music" : "Unmute background music"}
+              title={isPlaying ? "Mute music" : "Play music"}
+              className="fixed bottom-16 right-4 sm:bottom-8 sm:right-4 z-40 p-2.5 rounded-full border border-[#B48C43] bg-[#FCF9F2]/95 text-[#7A5C22] shadow-md hover:bg-[#F5EFE2] transition-colors cursor-pointer"
+            >
+              {isPlaying ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+            </button>
+          )}
+        </>
+      ) : null}
+
+      {isOpened && (
+        <>
+          <header className="hidden sm:block sticky top-0 z-30 bg-transparent">
+            <nav
+              aria-label="Wedding sections"
+              className="max-w-6xl mx-auto px-4 py-4 pr-36 flex items-center justify-end gap-6"
+            >
+              <div className="flex items-center gap-6 text-xs uppercase tracking-[0.2em] text-[#7D6E58]">
+                <a href="#events" className="hover:text-[#7A5C22] transition-colors">
+                  {t.nav.events}
                 </a>
-                <div className="hidden sm:flex items-center gap-6 text-xs uppercase tracking-[0.2em] text-[#5C524E]">
-                  <a href="#events" className="hover:text-[#641D2D] transition-colors">
-                    Events
-                  </a>
-                  <a href="#story" className="hover:text-[#641D2D] transition-colors">
-                    Story
-                  </a>
-                  <a href="#gallery" className="hover:text-[#641D2D] transition-colors">
-                    Gallery
-                  </a>
-                  <a href="#location" className="hover:text-[#641D2D] transition-colors">
-                    Location
-                  </a>
-                  <a
-                    href="#rsvp"
-                    className="border border-[#641D2D] px-3.5 py-1.5 text-[#641D2D] hover:bg-[#641D2D] hover:text-[#FAF6ED] transition-colors"
-                  >
-                    RSVP
-                  </a>
-                </div>
+                <a href="#story" className="hover:text-[#7A5C22] transition-colors">
+                  {t.nav.story}
+                </a>
+                <a href="#gallery" className="hover:text-[#7A5C22] transition-colors">
+                  {t.nav.gallery}
+                </a>
+                <a href="#location" className="hover:text-[#7A5C22] transition-colors">
+                  {t.nav.location}
+                </a>
                 <a
                   href="#rsvp"
-                  className="sm:hidden border border-[#641D2D] px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-[#641D2D]"
+                  className="border border-[#7A5C22] px-3.5 py-1.5 text-[#7A5C22] hover:bg-[#7A5C22] hover:text-[#FCF9F2] transition-colors"
                 >
-                  RSVP
+                  {t.nav.rsvp}
                 </a>
-              </nav>
-            </header>
+              </div>
+            </nav>
+          </header>
 
-            <main>
-              <Hero />
-              <InvitationMessage />
-              <Countdown />
-              <WeddingEvents />
-              <OurStory />
-              <Gallery />
-              <Location />
-              <RSVP />
-            </main>
+          {/* Mobile bottom-centered icon navigation */}
+          <nav
+            aria-label="Mobile navigation"
+            className="sm:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1 px-3 py-2 rounded-full border border-[#B48C43]/75 bg-[#FCF9F2]/95 backdrop-blur-md shadow-[0_8px_30px_rgba(48,41,35,0.14)]"
+          >
+            <a
+              href="#hero"
+              aria-label="Home"
+              title="Home"
+              className="p-2.5 rounded-full text-[#7A5C22] hover:bg-[#F5EFE2] transition-colors"
+            >
+              <Home className="w-4 h-4" />
+            </a>
+            <a
+              href="#events"
+              aria-label={t.nav.events}
+              title={t.nav.events}
+              className="p-2.5 rounded-full text-[#7A5C22] hover:bg-[#F5EFE2] transition-colors"
+            >
+              <Calendar className="w-4 h-4" />
+            </a>
+            <a
+              href="#story"
+              aria-label={t.nav.story}
+              title={t.nav.story}
+              className="p-2.5 rounded-full text-[#7A5C22] hover:bg-[#F5EFE2] transition-colors"
+            >
+              <Heart className="w-4 h-4" />
+            </a>
+            <a
+              href="#gallery"
+              aria-label={t.nav.gallery}
+              title={t.nav.gallery}
+              className="p-2.5 rounded-full text-[#7A5C22] hover:bg-[#F5EFE2] transition-colors"
+            >
+              <Image className="w-4 h-4" />
+            </a>
+            <a
+              href="#location"
+              aria-label={t.nav.location}
+              title={t.nav.location}
+              className="p-2.5 rounded-full text-[#7A5C22] hover:bg-[#F5EFE2] transition-colors"
+            >
+              <MapPin className="w-4 h-4" />
+            </a>
+            <a
+              href="#rsvp"
+              aria-label={t.nav.rsvp}
+              title={t.nav.rsvp}
+              className="p-2.5 rounded-full text-[#7A5C22] hover:bg-[#F5EFE2] transition-colors"
+            >
+              <MailCheck className="w-4 h-4" />
+            </a>
+          </nav>
 
-            <Footer />
-          </>
-        )}
-      </div>
+          <main>
+            <Hero />
+            <InvitationMessage />
+            <Countdown />
+            <WeddingEvents />
+            <OurStory />
+            <Gallery />
+            <Location />
+            <RSVP />
+          </main>
+
+          <Footer />
+        </>
+      )}
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <LanguageProvider>
+        <WeddingContent />
+      </LanguageProvider>
     </MotionConfig>
   );
 }
