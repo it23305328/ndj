@@ -1,14 +1,30 @@
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { weddingData } from "../data/weddingData";
 import { translations } from "../data/translations";
 import { useLanguage } from "../context/LanguageContext";
 import { CornerFlourish, LotusDivider } from "./Ornament";
 
 export default function OurStory() {
-  const { story, storyImage } = weddingData;
+  const { story, storyImage, storyImages } = weddingData;
   const { lang } = useLanguage();
   const t = translations[lang].story;
+
+  const images =
+    Array.isArray(storyImages) && storyImages.length > 0
+      ? storyImages
+      : [storyImage];
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    if (images.length <= 1) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % images.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [images.length]);
+
+  const currentImage = images[activeIndex];
 
   return (
     <section id="story" className="py-20 sm:py-28 px-4 bg-[#FCF9F2] paper-texture">
@@ -33,13 +49,37 @@ export default function OurStory() {
           >
             <div className="relative p-3 border border-[#B48C43]/60 bg-[#F5EFE2]/50">
               <CornerFlourish className="absolute -top-2 -left-2" />
-              <div className="aspect-[4/5] overflow-hidden bg-[#F5EFE2]">
-                <img
-                  src={storyImage.src}
-                  alt={storyImage.alt}
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
+              <div className="relative aspect-[4/5] overflow-hidden bg-[#F5EFE2]">
+                <AnimatePresence>
+                  <motion.img
+                    key={currentImage.src + activeIndex}
+                    src={currentImage.src}
+                    alt={currentImage.alt}
+                    initial={{ opacity: 0, scale: 1.05 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                </AnimatePresence>
+
+                {images.length > 1 && (
+                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#2E261C]/35 backdrop-blur-xs">
+                    {images.map((_, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setActiveIndex(idx)}
+                        aria-label={`Show story photo ${idx + 1}`}
+                        className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                          idx === activeIndex
+                            ? "w-4 bg-[#FCF9F2]"
+                            : "w-1.5 bg-[#FCF9F2]/55 hover:bg-[#FCF9F2]/80"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </motion.div>

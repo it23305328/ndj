@@ -101,61 +101,70 @@ export const weddingData = {
 
   // Replace with actual couple photographs in public/images/
   heroImage: {
-    src: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1400&q=80",
+    src: "images/IMG_1062.JPG.jpeg",
     alt: "Nalaka and Dasuni – Wedding Portrait Placeholder",
   },
 
-  storyImage: {
-    src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
-    alt: "Couple Story Portrait Placeholder",
-  },
+
+  storyImages: [
+    { src: "images/IMG_1082.JPG.jpeg", alt: "Couple Story Portrait Placeholder" },
+    { src: "images/IMG_1080.JPG.jpeg", alt: "Couple Story Portrait Placeholder" },
+  ],
 
   gallery: [
     {
       id: 1,
-      src: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80",
+      src: "images/ga/IMG_1077.JPG.jpeg",
       alt: "Pre-shoot Portrait 1 (Placeholder)",
       aspect: "portrait",
     },
     {
       id: 2,
-      src: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80",
+      src: "images/ga/IMG_1064.JPG.jpeg",
       alt: "Floral & Ceremony Detail (Placeholder)",
       aspect: "landscape",
     },
     {
       id: 3,
-      src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80",
+      src: "images/IMG_1058.JPG.jpeg",
       alt: "Pre-shoot Portrait 2 (Placeholder)",
       aspect: "portrait",
     },
     {
       id: 4,
-      src: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=900&q=80",
+      src: "images/ga/IMG_1061.JPG.jpeg",
       alt: "Pre-shoot Portrait 3 (Placeholder)",
       aspect: "landscape",
     },
     {
       id: 5,
-      src: "https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=900&q=80",
+      src: "images/ga/IMG_4338.JPG.jpeg",
+      alt: "Pre-shoot Portrait 3 (Placeholder)",
+      aspect: "landscape",
+    },
+    {
+      id: 6,
+      src: "images/ga/IMG_1088.JPG.jpeg",
       alt: "Pre-shoot Portrait 4 (Placeholder)",
       aspect: "portrait",
     },
     {
-      id: 6,
-      src: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80",
+      id: 7,
+      src: "images/ga/IMG_1089.JPG.jpeg",
       alt: "Pre-shoot Portrait 5 (Placeholder)",
       aspect: "landscape",
     },
   ],
 
   location: {
-    venueName: "[Venue Name – To Be Announced]",
-    address: "[Full Venue Address, City, Sri Lanka – To Be Announced]",
+    venueName: "Dutch Gate",
+    address: "Dutch Gate, No 124, Wellipenna, Road, Aluthgama",
     // Replace with Google Maps Embed URL & Direct Directions URL when venue is confirmed
-    googleMapsEmbedUrl: "",
-    googleMapsDirectionsUrl: "",
-    parkingNote: "[Optional parking or dress code note]",
+    googleMapsEmbedUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.721740646273!2d79.99973437404543!3d6.429782024247338!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae22f64e8883f7b%3A0x6fac6aa80342e43e!2sDutch%20Gate!5e0!3m2!1sen!2slk!4v1798394542646!5m2!1sen!2slk",
+
+    googleMapsDirectionsUrl:
+      "https://maps.app.goo.gl/NdeiMvjsnryQaWbA9",
   },
 
   contact: {

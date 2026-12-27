@@ -1,3 +1,4 @@
+
 import React from "react";
 import { motion } from "framer-motion";
 import { MapPin, Navigation } from "lucide-react";
@@ -12,15 +13,22 @@ export default function Location() {
   const t = translations[lang].location;
 
   return (
-    <section id="location" className="py-20 sm:py-28 px-4 bg-[#FCF9F2] paper-texture">
-      <div className="max-w-5xl mx-auto">
+    <section
+      id="location"
+      className="w-full py-20 sm:py-28 px-4 bg-[#FCF9F2] paper-texture"
+    >
+      <div className="w-full max-w-5xl mx-auto">
+
+        {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto">
           <p className="text-xs uppercase tracking-[0.28em] text-[#7A5C22]">
             {t.eyebrow}
           </p>
+
           <h2 className="mt-2 font-serif text-3xl sm:text-4xl md:text-5xl text-[#2E261C]">
             {t.heading}
           </h2>
+
           <LotusDivider className="my-6" />
         </div>
 
@@ -29,10 +37,12 @@ export default function Location() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.7 }}
-          className="mt-10 space-y-6 max-w-3xl mx-auto"
+          className="mt-10 space-y-6 w-full max-w-4xl mx-auto"
         >
+
           {/* Venue Details Card */}
-          <div className="rounded-2xl border border-[#E3CFA3]/90 bg-[#FCF9F2]/95 p-7 sm:p-10 text-center shadow-[0_18px_48px_rgba(77,57,21,0.07)] flex flex-col items-center">
+          <div className="w-full rounded-2xl border border-[#E3CFA3]/90 bg-[#FCF9F2]/95 p-7 sm:p-10 text-center shadow-[0_18px_48px_rgba(77,57,21,0.07)] flex flex-col items-center">
+
             <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#C89D54] to-[#8C6D2E] text-[#FCF9F2] flex items-center justify-center shadow-md mb-4">
               <MapPin className="w-6 h-6" />
             </div>
@@ -55,6 +65,7 @@ export default function Location() {
               </p>
             ) : null}
 
+            {/* Directions Button */}
             <div className="mt-6">
               {location.googleMapsDirectionsUrl ? (
                 <a
@@ -79,31 +90,64 @@ export default function Location() {
             </div>
           </div>
 
-          {/* Rounded Map Container */}
-          <div className="min-h-[300px] sm:min-h-[360px] rounded-2xl border border-[#E3CFA3]/90 bg-[#F5EFE2]/50 flex items-center justify-center overflow-hidden shadow-[0_18px_48px_rgba(77,57,21,0.07)]">
+          {/* Responsive Google Maps Container */}
+          <div
+            className="
+              relative
+              w-full
+              h-[450px]
+              sm:h-[550px]
+              md:h-[650px]
+              lg:h-[700px]
+              rounded-2xl
+              border border-[#E3CFA3]/90
+              bg-[#F5EFE2]/50
+              overflow-hidden
+              shadow-[0_18px_48px_rgba(77,57,21,0.07)]
+            "
+          >
             {location.googleMapsEmbedUrl ? (
               <iframe
-                title="Wedding Venue Map"
+                title="Dutch Gate Wedding Venue Map"
                 src={location.googleMapsEmbedUrl}
-                className="w-full h-full min-h-[320px] border-0"
+                width="100%"
+                height="100%"
+                className="absolute inset-0 block w-full h-full border-0"
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  minWidth: "100%",
+                  minHeight: "100%",
+                  display: "block",
+                  border: 0,
+                }}
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
               />
             ) : (
-              <div className="p-8 text-center max-w-sm">
+              <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center">
                 <MapPin className="w-8 h-8 text-[#B48C43] mx-auto mb-3" />
+
                 <p className="font-serif text-xl text-[#2E261C]">
                   Interactive Map Placeholder
                 </p>
+
                 <p className="mt-2 text-xs sm:text-sm text-[#7D6E58]">
-                  Add <code className="text-[#7A5C22]">googleMapsEmbedUrl</code> in{" "}
-                  <code className="text-[#7A5C22]">src/data/weddingData.js</code> once the
-                  venue is finalized.
+                  Add{" "}
+                  <code className="text-[#7A5C22]">
+                    googleMapsEmbedUrl
+                  </code>{" "}
+                  in{" "}
+                  <code className="text-[#7A5C22]">
+                    src/data/weddingData.js
+                  </code>{" "}
+                  once the venue is finalized.
                 </p>
               </div>
             )}
           </div>
+
         </motion.div>
       </div>
     </section>
