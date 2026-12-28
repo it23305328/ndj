@@ -107,50 +107,50 @@ export const weddingData = {
 
 
   storyImages: [
-    { src: "images/IMG_1082.JPG.jpeg", alt: "Couple Story Portrait Placeholder" },
-    { src: "images/IMG_1080.JPG.jpeg", alt: "Couple Story Portrait Placeholder" },
+    { src: "images/IMG_1082.JPG.webp", alt: "Couple Story Portrait Placeholder" },
+    { src: "images/IMG_1080.JPG.webp", alt: "Couple Story Portrait Placeholder" },
   ],
 
   gallery: [
     {
       id: 1,
-      src: "images/ga/IMG_1077.JPG.jpeg",
+      src: "images/ga/IMG_1077.JPG.webp",
       alt: "Pre-shoot Portrait 1 (Placeholder)",
       aspect: "portrait",
     },
     {
       id: 2,
-      src: "images/ga/IMG_1064.JPG.jpeg",
+      src: "images/ga/IMG_1064.JPG.webp",
       alt: "Floral & Ceremony Detail (Placeholder)",
       aspect: "landscape",
     },
     {
       id: 3,
-      src: "images/IMG_1058.JPG.jpeg",
+      src: "images/IMG_1058.JPG.webp",
       alt: "Pre-shoot Portrait 2 (Placeholder)",
       aspect: "portrait",
     },
     {
       id: 4,
-      src: "images/ga/IMG_1061.JPG.jpeg",
+      src: "images/ga/IMG_1061.JPG.webp",
       alt: "Pre-shoot Portrait 3 (Placeholder)",
       aspect: "landscape",
     },
     {
       id: 5,
-      src: "images/ga/IMG_4338.JPG.jpeg",
+      src: "images/ga/IMG_4338.JPG .webp",
       alt: "Pre-shoot Portrait 3 (Placeholder)",
       aspect: "landscape",
     },
     {
       id: 6,
-      src: "images/ga/IMG_1088.JPG.jpeg",
+      src: "images/ga/IMG_1088.JPG.webp",
       alt: "Pre-shoot Portrait 4 (Placeholder)",
       aspect: "portrait",
     },
     {
       id: 7,
-      src: "images/ga/IMG_1089.JPG.jpeg",
+      src: "images/ga/IMG_1089.JPG.webp",
       alt: "Pre-shoot Portrait 5 (Placeholder)",
       aspect: "landscape",
     },
