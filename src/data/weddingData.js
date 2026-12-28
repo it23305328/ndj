@@ -19,7 +19,7 @@ export const weddingData = {
     fullDate: "24 January 2027",
     dayOfWeek: "Sunday",
     year: "2027",
-    nakathTime: "[Poruwa Nakath Time – To Be Announced]",
+    nakathTime: "[Poruwa Nakath Time – 8.28 A.M]",
   },
 
   invitation: {
@@ -36,14 +36,14 @@ export const weddingData = {
       name: "Poruwa Ceremony",
       sinhalaName: "පෝරුවේ චාරිත්‍රය",
       date: "24 January 2027",
-      time: "[Poruwa Nakath Time – To Be Announced]",
-      venue: "[Venue Name – To Be Announced]",
-      address: "[Full Venue Address – To Be Announced]",
+      time: "[Poruwa Nakath Time – 8.28 A.M ]",
+      venue: "[  Dutch Gate ,Aluthgama]",
+      address: "[Full Venue Address – Dutch Gate, No 124, Wellipenna, Road, Aluthgama]",
       description:
         "Traditional Sri Lankan Poruwa rituals, Jayamangala Gatha, and blessings for the couple's new life together.",
       mapUrl: "",
       icon: "flame",
-    },
+    },/*
     {
       id: "ceremony",
       name: "Wedding Ceremony",
@@ -63,13 +63,13 @@ export const weddingData = {
       sinhalaName: "මංගල භෝජන සංග්‍රහය",
       date: "24 January 2027",
       time: "[Reception Time – To Be Announced]",
-      venue: "[Venue Name – To Be Announced]",
+      venue: "[Venue Name – Dutch Gate,Aluthgama ]",
       address: "[Full Venue Address – To Be Announced]",
       description:
         "An evening of celebration, traditional hospitality, music, and dining together.",
       mapUrl: "",
       icon: "sparkles",
-    },
+    },*/
   ],
 
   story: {
@@ -168,7 +168,7 @@ export const weddingData = {
   },
 
   contact: {
-    groomFamilyPhone: "[Groom Family Contact – To Be Added]",
+    groomFamilyPhone: "[Groom Family Contact – 0786601395 To Be Added]",
     brideFamilyPhone: "[Bride Family Contact – To Be Added]",
   },
 
