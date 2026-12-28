@@ -84,7 +84,7 @@ export default function Hero() {
             </div>
 
             <p className="mt-3.5 text-xs sm:text-sm tracking-[0.12em] text-[#7D6E58]">
-              {lang === "si" ? "[සුබ මොහොත – පසුව දැනුම් දෙනු ලැබේ]" : "[Time – To Be Announced]"}
+              {lang === "si" ? "පෙ.ව. 8.00 සිට ප.ව. 4.30 දක්වා" : "8.00 A.M to 4.30 P.M"}
             </p>
           </div>
         </motion.div>
