@@ -168,8 +168,8 @@ export const weddingData = {
   },
 
   contact: {
-    groomFamilyPhone: "[Groom Family Contact – 0786601395 To Be Added]",
-    brideFamilyPhone: "[Bride Family Contact – To Be Added]",
+    groomFamilyPhone: "0778255800",
+    brideFamilyPhone: "0778255800",
   },
 
   // Place your background music MP3 file at public/audio/wedding-music.mp3
